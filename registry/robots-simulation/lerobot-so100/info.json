@@ -1,0 +1,131 @@
+{
+  "id": "lerobot-so100",
+  "name": "LeRobot SO-100",
+  "category": "robot-simulation",
+  "source_type": "official-oss",
+  "tags": [
+    "official",
+    "arm",
+    "lerobot",
+    "so-100"
+  ],
+  "vendor": "The Robot Studio",
+  "website": "https://github.com/TheRobotStudio/SO-ARM100",
+  "license": "Apache-2.0",
+  "description": "SO-100 (Standard Open Arm-100) 6-DOF open-source robotic arm with gripper, simulation models for four simulators.",
+  "simulators": {
+    "mujoco": {
+      "model": [
+        "mujoco/assets/Base.stl",
+        "mujoco/assets/Base_Motor.stl",
+        "mujoco/assets/Fixed_Jaw.stl",
+        "mujoco/assets/Fixed_Jaw_Collision_1.stl",
+        "mujoco/assets/Fixed_Jaw_Collision_2.stl",
+        "mujoco/assets/Fixed_Jaw_Motor.stl",
+        "mujoco/assets/Lower_Arm.stl",
+        "mujoco/assets/Lower_Arm_Motor.stl",
+        "mujoco/assets/Moving_Jaw.stl",
+        "mujoco/assets/Moving_Jaw_Collision_1.stl",
+        "mujoco/assets/Moving_Jaw_Collision_2.stl",
+        "mujoco/assets/Moving_Jaw_Collision_3.stl",
+        "mujoco/assets/Rotation_Pitch.stl",
+        "mujoco/assets/Rotation_Pitch_Motor.stl",
+        "mujoco/assets/Upper_Arm.stl",
+        "mujoco/assets/Upper_Arm_Motor.stl",
+        "mujoco/assets/Wrist_Pitch_Roll.stl",
+        "mujoco/assets/Wrist_Pitch_Roll_Motor.stl",
+        "mujoco/scene.xml",
+        "mujoco/so_arm100.xml"
+      ],
+      "entry": "mujoco/scene.xml",
+      "rrcf": [
+        "mujoco/so100.rrcf"
+      ],
+      "format": "mjcf",
+      "status": "available",
+      "notes": "MJCF vendored unchanged from google-deepmind/mujoco_menagerie (trs_so_arm100), itself derived from the official URDF. Joint names are Rotation, Pitch, Elbow, Wrist_Pitch, Wrist_Roll, Jaw; limits follow the SO-101 old calibration. See mujoco/ATTRIBUTION.md."
+    },
+    "gazebo": {
+      "model": [
+        "gazebo/assets/Base.stl",
+        "gazebo/assets/Base_Motor.stl",
+        "gazebo/assets/Fixed_Jaw.stl",
+        "gazebo/assets/Fixed_Jaw_Motor.stl",
+        "gazebo/assets/Lower_Arm.stl",
+        "gazebo/assets/Lower_Arm_Motor.stl",
+        "gazebo/assets/Moving_Jaw.stl",
+        "gazebo/assets/Rotation_Pitch.stl",
+        "gazebo/assets/Rotation_Pitch_Motor.stl",
+        "gazebo/assets/Upper_Arm.stl",
+        "gazebo/assets/Upper_Arm_Motor.stl",
+        "gazebo/assets/Wrist_Pitch_Roll.stl",
+        "gazebo/assets/Wrist_Pitch_Roll_Motor.stl",
+        "gazebo/so100.urdf",
+        "gazebo/world.sdf"
+      ],
+      "entry": "gazebo/world.sdf",
+      "rrcf": [
+        "gazebo/so100.rrcf"
+      ],
+      "format": "urdf",
+      "status": "unverified",
+      "notes": "Adapted official URDF plus a world with gz-sim joint controllers (command topics /so100/<joint>/cmd_pos). Not run on Gazebo yet; controller gains are untuned. See gazebo/ATTRIBUTION.md."
+    },
+    "isaac-sim": {
+      "model": [
+        "isaac-sim/assets/Base.stl",
+        "isaac-sim/assets/Base_Motor.stl",
+        "isaac-sim/assets/Fixed_Jaw.stl",
+        "isaac-sim/assets/Fixed_Jaw_Motor.stl",
+        "isaac-sim/assets/Lower_Arm.stl",
+        "isaac-sim/assets/Lower_Arm_Motor.stl",
+        "isaac-sim/assets/Moving_Jaw.stl",
+        "isaac-sim/assets/Rotation_Pitch.stl",
+        "isaac-sim/assets/Rotation_Pitch_Motor.stl",
+        "isaac-sim/assets/Upper_Arm.stl",
+        "isaac-sim/assets/Upper_Arm_Motor.stl",
+        "isaac-sim/assets/Wrist_Pitch_Roll.stl",
+        "isaac-sim/assets/Wrist_Pitch_Roll_Motor.stl",
+        "isaac-sim/so100.urdf"
+      ],
+      "entry": "isaac-sim/so100.urdf",
+      "rrcf": [
+        "isaac-sim/so100.rrcf"
+      ],
+      "format": "urdf",
+      "status": "unverified",
+      "notes": "Official URDF for the Isaac Sim URDF importer. No USD generated yet."
+    },
+    "genesis": {
+      "model": [
+        "genesis/assets/Base.stl",
+        "genesis/assets/Base_Motor.stl",
+        "genesis/assets/Fixed_Jaw.stl",
+        "genesis/assets/Fixed_Jaw_Motor.stl",
+        "genesis/assets/Lower_Arm.stl",
+        "genesis/assets/Lower_Arm_Motor.stl",
+        "genesis/assets/Moving_Jaw.stl",
+        "genesis/assets/Rotation_Pitch.stl",
+        "genesis/assets/Rotation_Pitch_Motor.stl",
+        "genesis/assets/Upper_Arm.stl",
+        "genesis/assets/Upper_Arm_Motor.stl",
+        "genesis/assets/Wrist_Pitch_Roll.stl",
+        "genesis/assets/Wrist_Pitch_Roll_Motor.stl",
+        "genesis/so100.urdf"
+      ],
+      "entry": "genesis/so100.urdf",
+      "rrcf": [
+        "genesis/so100.rrcf"
+      ],
+      "format": "urdf",
+      "status": "unverified",
+      "notes": "Official URDF, unmodified. Not run in Genesis yet."
+    }
+  },
+  "verification": {
+    "status": "unverified",
+    "verified_by": null,
+    "evidence": null
+  },
+  "notes": "Joint names and zero poses differ between the MuJoCo entry (menagerie) and the URDF entries (official, LeRobot names); do not replay recorded joint values between them without converting."
+}

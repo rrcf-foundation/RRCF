@@ -1,0 +1,176 @@
+{
+  "schemaVersion": "1.0",
+  "generated": "by registry/scripts/build-robots-json.mjs - do not edit by hand",
+  "robots": [
+    {
+      "id": "lerobot-so100",
+      "name": "LeRobot SO-100",
+      "source_type": "official-oss",
+      "tags": [
+        "official",
+        "arm",
+        "lerobot",
+        "so-100"
+      ],
+      "vendor": "The Robot Studio",
+      "license": "Apache-2.0",
+      "description": "SO-100 (Standard Open Arm-100) 6-DOF open-source robotic arm with gripper, simulation models for four simulators.",
+      "verification": {
+        "status": "unverified"
+      },
+      "simulators": {
+        "gazebo": {
+          "format": "urdf",
+          "status": "unverified",
+          "entry": "robots-simulation/lerobot-so100/gazebo/world.sdf",
+          "model": [
+            "robots-simulation/lerobot-so100/gazebo/assets/Base.stl",
+            "robots-simulation/lerobot-so100/gazebo/assets/Base_Motor.stl",
+            "robots-simulation/lerobot-so100/gazebo/assets/Fixed_Jaw.stl",
+            "robots-simulation/lerobot-so100/gazebo/assets/Fixed_Jaw_Motor.stl",
+            "robots-simulation/lerobot-so100/gazebo/assets/Lower_Arm.stl",
+            "robots-simulation/lerobot-so100/gazebo/assets/Lower_Arm_Motor.stl",
+            "robots-simulation/lerobot-so100/gazebo/assets/Moving_Jaw.stl",
+            "robots-simulation/lerobot-so100/gazebo/assets/Rotation_Pitch.stl",
+            "robots-simulation/lerobot-so100/gazebo/assets/Rotation_Pitch_Motor.stl",
+            "robots-simulation/lerobot-so100/gazebo/assets/Upper_Arm.stl",
+            "robots-simulation/lerobot-so100/gazebo/assets/Upper_Arm_Motor.stl",
+            "robots-simulation/lerobot-so100/gazebo/assets/Wrist_Pitch_Roll.stl",
+            "robots-simulation/lerobot-so100/gazebo/assets/Wrist_Pitch_Roll_Motor.stl",
+            "robots-simulation/lerobot-so100/gazebo/so100.urdf",
+            "robots-simulation/lerobot-so100/gazebo/world.sdf"
+          ],
+          "rrcf": [
+            "robots-simulation/lerobot-so100/gazebo/so100.rrcf"
+          ]
+        },
+        "genesis": {
+          "format": "urdf",
+          "status": "unverified",
+          "entry": "robots-simulation/lerobot-so100/genesis/so100.urdf",
+          "model": [
+            "robots-simulation/lerobot-so100/genesis/assets/Base.stl",
+            "robots-simulation/lerobot-so100/genesis/assets/Base_Motor.stl",
+            "robots-simulation/lerobot-so100/genesis/assets/Fixed_Jaw.stl",
+            "robots-simulation/lerobot-so100/genesis/assets/Fixed_Jaw_Motor.stl",
+            "robots-simulation/lerobot-so100/genesis/assets/Lower_Arm.stl",
+            "robots-simulation/lerobot-so100/genesis/assets/Lower_Arm_Motor.stl",
+            "robots-simulation/lerobot-so100/genesis/assets/Moving_Jaw.stl",
+            "robots-simulation/lerobot-so100/genesis/assets/Rotation_Pitch.stl",
+            "robots-simulation/lerobot-so100/genesis/assets/Rotation_Pitch_Motor.stl",
+            "robots-simulation/lerobot-so100/genesis/assets/Upper_Arm.stl",
+            "robots-simulation/lerobot-so100/genesis/assets/Upper_Arm_Motor.stl",
+            "robots-simulation/lerobot-so100/genesis/assets/Wrist_Pitch_Roll.stl",
+            "robots-simulation/lerobot-so100/genesis/assets/Wrist_Pitch_Roll_Motor.stl",
+            "robots-simulation/lerobot-so100/genesis/so100.urdf"
+          ],
+          "rrcf": [
+            "robots-simulation/lerobot-so100/genesis/so100.rrcf"
+          ]
+        },
+        "isaac-sim": {
+          "format": "urdf",
+          "status": "unverified",
+          "entry": "robots-simulation/lerobot-so100/isaac-sim/so100.urdf",
+          "model": [
+            "robots-simulation/lerobot-so100/isaac-sim/assets/Base.stl",
+            "robots-simulation/lerobot-so100/isaac-sim/assets/Base_Motor.stl",
+            "robots-simulation/lerobot-so100/isaac-sim/assets/Fixed_Jaw.stl",
+            "robots-simulation/lerobot-so100/isaac-sim/assets/Fixed_Jaw_Motor.stl",
+            "robots-simulation/lerobot-so100/isaac-sim/assets/Lower_Arm.stl",
+            "robots-simulation/lerobot-so100/isaac-sim/assets/Lower_Arm_Motor.stl",
+            "robots-simulation/lerobot-so100/isaac-sim/assets/Moving_Jaw.stl",
+            "robots-simulation/lerobot-so100/isaac-sim/assets/Rotation_Pitch.stl",
+            "robots-simulation/lerobot-so100/isaac-sim/assets/Rotation_Pitch_Motor.stl",
+            "robots-simulation/lerobot-so100/isaac-sim/assets/Upper_Arm.stl",
+            "robots-simulation/lerobot-so100/isaac-sim/assets/Upper_Arm_Motor.stl",
+            "robots-simulation/lerobot-so100/isaac-sim/assets/Wrist_Pitch_Roll.stl",
+            "robots-simulation/lerobot-so100/isaac-sim/assets/Wrist_Pitch_Roll_Motor.stl",
+            "robots-simulation/lerobot-so100/isaac-sim/so100.urdf"
+          ],
+          "rrcf": [
+            "robots-simulation/lerobot-so100/isaac-sim/so100.rrcf"
+          ]
+        },
+        "mujoco": {
+          "format": "mjcf",
+          "status": "available",
+          "entry": "robots-simulation/lerobot-so100/mujoco/scene.xml",
+          "model": [
+            "robots-simulation/lerobot-so100/mujoco/assets/Base.stl",
+            "robots-simulation/lerobot-so100/mujoco/assets/Base_Motor.stl",
+            "robots-simulation/lerobot-so100/mujoco/assets/Fixed_Jaw.stl",
+            "robots-simulation/lerobot-so100/mujoco/assets/Fixed_Jaw_Collision_1.stl",
+            "robots-simulation/lerobot-so100/mujoco/assets/Fixed_Jaw_Collision_2.stl",
+            "robots-simulation/lerobot-so100/mujoco/assets/Fixed_Jaw_Motor.stl",
+            "robots-simulation/lerobot-so100/mujoco/assets/Lower_Arm.stl",
+            "robots-simulation/lerobot-so100/mujoco/assets/Lower_Arm_Motor.stl",
+            "robots-simulation/lerobot-so100/mujoco/assets/Moving_Jaw.stl",
+            "robots-simulation/lerobot-so100/mujoco/assets/Moving_Jaw_Collision_1.stl",
+            "robots-simulation/lerobot-so100/mujoco/assets/Moving_Jaw_Collision_2.stl",
+            "robots-simulation/lerobot-so100/mujoco/assets/Moving_Jaw_Collision_3.stl",
+            "robots-simulation/lerobot-so100/mujoco/assets/Rotation_Pitch.stl",
+            "robots-simulation/lerobot-so100/mujoco/assets/Rotation_Pitch_Motor.stl",
+            "robots-simulation/lerobot-so100/mujoco/assets/Upper_Arm.stl",
+            "robots-simulation/lerobot-so100/mujoco/assets/Upper_Arm_Motor.stl",
+            "robots-simulation/lerobot-so100/mujoco/assets/Wrist_Pitch_Roll.stl",
+            "robots-simulation/lerobot-so100/mujoco/assets/Wrist_Pitch_Roll_Motor.stl",
+            "robots-simulation/lerobot-so100/mujoco/scene.xml",
+            "robots-simulation/lerobot-so100/mujoco/so_arm100.xml"
+          ],
+          "rrcf": [
+            "robots-simulation/lerobot-so100/mujoco/so100.rrcf"
+          ]
+        }
+      }
+    },
+    {
+      "id": "marsgeo.botler",
+      "name": "MarsGeo Botler",
+      "source_type": "vendor",
+      "tags": [
+        "marsgeo",
+        "wheeled-humanoid"
+      ],
+      "vendor": "MarsGeo",
+      "description": "Differential-drive base with a pole-mounted 3-joint arm and two-finger gripper.",
+      "verification": {
+        "status": "unverified"
+      },
+      "simulators": {
+        "gazebo": {
+          "format": "sdf",
+          "status": "missing",
+          "model": [],
+          "rrcf": [
+            "robots-simulation/marsgeo.botler/gazebo/botler.rrcf"
+          ]
+        },
+        "genesis": {
+          "format": "urdf",
+          "status": "missing",
+          "model": [],
+          "rrcf": [
+            "robots-simulation/marsgeo.botler/genesis/botler.rrcf"
+          ]
+        },
+        "isaac-sim": {
+          "format": "urdf",
+          "status": "missing",
+          "model": [],
+          "rrcf": [
+            "robots-simulation/marsgeo.botler/isaac-sim/botler.rrcf"
+          ]
+        },
+        "mujoco": {
+          "format": "mjcf",
+          "status": "missing",
+          "model": [],
+          "rrcf": [
+            "robots-simulation/marsgeo.botler/mujoco/botler.rrcf"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "marsgeo.botler",
+  "name": "MarsGeo Botler",
+  "category": "robot-simulation",
+  "source_type": "vendor",
+  "tags": [
+    "marsgeo",
+    "wheeled-humanoid"
+  ],
+  "vendor": "MarsGeo",
+  "description": "Differential-drive base with a pole-mounted 3-joint arm and two-finger gripper.",
+  "simulators": {
+    "mujoco": {
+      "model": [],
+      "rrcf": [
+        "mujoco/botler.rrcf"
+      ],
+      "format": "mjcf",
+      "status": "missing",
+      "notes": "Model files are not published to the registry; they stay in the MarsGeo app. Only the .rrcf declaration is published."
+    },
+    "gazebo": {
+      "model": [],
+      "rrcf": [
+        "gazebo/botler.rrcf"
+      ],
+      "format": "sdf",
+      "status": "missing",
+      "notes": "Model files are not published to the registry; they stay in the MarsGeo app. Only the .rrcf declaration is published."
+    },
+    "isaac-sim": {
+      "model": [],
+      "rrcf": [
+        "isaac-sim/botler.rrcf"
+      ],
+      "format": "urdf",
+      "status": "missing",
+      "notes": "Model files are not published to the registry; they stay in the MarsGeo app. Only the .rrcf declaration is published."
+    },
+    "genesis": {
+      "model": [],
+      "rrcf": [
+        "genesis/botler.rrcf"
+      ],
+      "format": "urdf",
+      "status": "missing",
+      "notes": "Model files are not published to the registry; they stay in the MarsGeo app. Only the .rrcf declaration is published."
+    }
+  },
+  "verification": {
+    "status": "unverified",
+    "verified_by": null,
+    "evidence": null
+  },
+  "notes": "Declaration only. The model is intentionally not published."
+}
