@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RRCF Entry Registry Info",
+  "description": "Metadata for one entry in the entry registry (registry/<category>/<id>/info.json), organised by what the entry is: a robot's simulation models, a physical robot's interface files, a framework, a simulator, a tool, or an AI model.",
+  "type": "object",
+  "additionalProperties": false,
+  "patternProperties": {
+    "^x-": {
+      "description": "Vendor or contributor extension fields; ignored by the registry."
+    }
+  },
+  "required": ["id", "name", "category", "source_type", "verification"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable entry id; equals the entry folder name. Lowercase, dots allowed for namespaced ids (marsgeo.botler).",
+      "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+      "maxLength": 120
+    },
+    "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "category": { "enum": ["robot-simulation", "robot-hardware", "framework", "simulator", "tool", "ai-model"] },
+    "source_type": { "enum": ["official-oss", "community-oss", "vendor"] },
+    "tags": {
+      "type": "array",
+      "description": "Free-form labels; the tag \"official\" marks entries published by the vendor or project itself.",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true,
+      "default": []
+    },
+    "vendor": { "type": "string", "minLength": 1 },
+    "website": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "license": { "type": "string", "minLength": 1, "description": "SPDX license identifier, e.g. Apache-2.0, BSD-3-Clause, MIT." },
+    "description": { "type": "string", "maxLength": 1000 },
+    "simulators": {
+      "type": "object",
+      "description": "Per-simulator assets, used by robots-simulation entries. All keys are optional and never mandatory.",
+      "additionalProperties": false,
+      "properties": {
+        "mujoco": { "$ref": "#/definitions/simulator" },
+        "gazebo": { "$ref": "#/definitions/simulator" },
+        "isaac-sim": { "$ref": "#/definitions/simulator" },
+        "genesis": { "$ref": "#/definitions/simulator" }
+      }
+    },
+    "files": {
+      "type": "object",
+      "description": "Assets for entries that are not organised per simulator.",
+      "additionalProperties": false,
+      "properties": {
+        "model": { "$ref": "#/definitions/paths" },
+        "rrcf": { "$ref": "#/definitions/paths" },
+        "adapter": { "$ref": "#/definitions/paths" }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["unverified", "community-verified", "verified"] },
+        "verified_by": { "type": ["string", "null"], "default": null },
+        "evidence": { "type": ["string", "null"], "default": null }
+      }
+    },
+    "notes": { "type": "string" }
+  },
+  "definitions": {
+    "paths": {
+      "type": "array",
+      "description": "Paths relative to the entry folder; only list files that exist.",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true,
+      "default": []
+    },
+    "simulator": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "model": { "$ref": "#/definitions/paths" },
+        "entry": { "type": "string", "minLength": 1, "description": "Main model file of this simulator." },
+        "rrcf": { "$ref": "#/definitions/paths" },
+        "format": { "enum": ["mjcf", "urdf", "sdf", "usd", "xacro"] },
+        "status": { "enum": ["available", "missing", "unverified"] },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

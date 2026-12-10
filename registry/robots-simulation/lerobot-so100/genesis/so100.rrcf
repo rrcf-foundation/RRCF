@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rrcf version="1.0" xmlns="https://rrcf.io/schema/1.0">
+  <!--
+    SO-ARM100 (SO-100), URDF from TheRobotStudio/SO-ARM100 Simulation/SO100 (Apache-2.0). See ATTRIBUTION.md.
+    Joint names are the LeRobot convention (shoulder_pan, shoulder_lift, elbow_flex, wrist_flex, wrist_roll, gripper).
+    Joint limits and zero pose come from this URDF and DIFFER from the MuJoCo entry (mujoco/, menagerie "old calibration"):
+    do not replay recorded episodes between simulators without converting the joint values.
+    Genesis: the URDF is the unmodified upstream file (load it with gs.morphs.URDF and fix the base).
+  -->
+  <meta>
+    <name>SO-ARM100</name>
+    <vendor>The Robot Studio</vendor>
+    <model>so-arm100-urdf</model>
+    <physical_ref format="urdf" path="so100.urdf" />
+  </meta>
+  <primary category="manipulator">
+    <modes>teleop keyboard</modes>
+  </primary>
+  <attachments>
+    <attach type="gripper" id="jaw" mount="wrist" fingers="2" />
+  </attachments>
+  <hud>
+    <field id="mode" position="1" label="MODE" />
+    <field id="gripper_pct" position="2" label="GRIP" />
+    <field id="estop" position="3" label="STOP" alert="true" />
+  </hud>
+  <skills>
+    <skill id="open_gripper" label="Open Gripper" standard="true" cmd="{&quot;joint&quot;:&quot;gripper&quot;,&quot;value_pct&quot;:100}" />
+    <skill id="close_gripper" label="Close Gripper" standard="true" cmd="{&quot;joint&quot;:&quot;gripper&quot;,&quot;value_pct&quot;:0}" />
+  </skills>
+  <input_modalities>
+    <modality type="touch_web" enabled="true" />
+    <modality type="hid_keyboard" enabled="true">
+      <!-- WASD: Rotation/Pitch. QE: Elbow. RF: Wrist_Pitch. ZC: Wrist_Roll. Space: gripper toggle. -->
+      <button hid="KeyW" action="joint:shoulder_lift:+" />
+      <button hid="KeyS" action="joint:shoulder_lift:-" />
+      <button hid="KeyA" action="joint:shoulder_pan:-" />
+      <button hid="KeyD" action="joint:shoulder_pan:+" />
+      <button hid="KeyQ" action="joint:elbow_flex:-" />
+      <button hid="KeyE" action="joint:elbow_flex:+" />
+      <button hid="KeyR" action="joint:wrist_flex:+" />
+      <button hid="KeyF" action="joint:wrist_flex:-" />
+      <button hid="KeyZ" action="joint:wrist_roll:-" />
+      <button hid="KeyC" action="joint:wrist_roll:+" />
+      <button hid="Space" action="skill:toggle_gripper" />
+    </modality>
+    <modality type="hid_gamepad" enabled="true" standard="xinput">
+      <axis hid="left_x" rrcf="lx" />
+      <axis hid="left_y" rrcf="ly" invert="true" />
+      <button hid="A" action="skill:close_gripper" />
+      <button hid="X" action="skill:open_gripper" />
+      <button hid="B" action="estop" />
+    </modality>
+  </input_modalities>
+  <custom_controls max="5">
+    <control type="slider" id="shoulder_pan" label="Shoulder Pan" min="-2" max="2" unit="rad" />
+    <control type="slider" id="shoulder_lift" label="Shoulder Lift" min="0" max="3.5" unit="rad" />
+    <control type="slider" id="elbow_flex" label="Elbow Flex" min="-3.14158" max="0" unit="rad" />
+    <control type="slider" id="gripper" label="Gripper" min="0" max="100" unit="pct" />
+  </custom_controls>
+  <!-- v0.7 Section 9 control + telemetry binding tables. Targets are the URDF joint names; scale/offset map a normalized input [-1..1] onto each joint limit: scale=(max-min)/2, offset=(max+min)/2. The gripper takes pct/100 in [0..1]. -->
+  <bindings>
+    <control>
+      <binding control="shoulder_pan" target="shoulder_pan">
+        <transform type="position" sign="1" scale="2" offset="0" deadband="0.02" min="-2" max="2" unit="rad" />
+      </binding>
+      <binding control="shoulder_lift" target="shoulder_lift">
+        <transform type="position" sign="1" scale="1.75" offset="1.75" deadband="0.02" min="0" max="3.5" unit="rad" />
+      </binding>
+      <binding control="elbow_flex" target="elbow_flex">
+        <transform type="position" sign="1" scale="1.57079" offset="-1.57079" deadband="0.02" min="-3.14158" max="0" unit="rad" />
+      </binding>
+      <binding control="wrist_flex" target="wrist_flex">
+        <transform type="position" sign="1" scale="1.85" offset="-0.65" deadband="0.02" min="-2.5" max="1.2" unit="rad" />
+      </binding>
+      <binding control="wrist_roll" target="wrist_roll">
+        <transform type="position" sign="1" scale="3.14158" offset="0" deadband="0.02" min="-3.14158" max="3.14158" unit="rad" />
+      </binding>
+      <binding control="gripper" target="gripper">
+        <transform type="position" sign="1" scale="2.2" offset="-0.2" deadband="0" min="-0.2" max="2" unit="rad" />
+      </binding>
+    </control>
+    <telemetry>
+      <binding stream="shoulder_pan_pos" sensor="shoulder_pan" unit="rad" />
+      <binding stream="shoulder_lift_pos" sensor="shoulder_lift" unit="rad" />
+      <binding stream="elbow_flex_pos" sensor="elbow_flex" unit="rad" />
+      <binding stream="wrist_flex_pos" sensor="wrist_flex" unit="rad" />
+      <binding stream="wrist_roll_pos" sensor="wrist_roll" unit="rad" />
+      <binding stream="gripper_pct" sensor="gripper" unit="pct" />
+    </telemetry>
+  </bindings>
+  <telemetry>
+    <field id="shoulder_pan_pos" unit="rad" />
+    <field id="shoulder_lift_pos" unit="rad" />
+    <field id="elbow_flex_pos" unit="rad" />
+    <field id="wrist_flex_pos" unit="rad" />
+    <field id="wrist_roll_pos" unit="rad" />
+    <field id="gripper_pct" unit="pct" />
+    <field id="joint_speed" unit="rad/s" />
+  </telemetry>
+  <safety>
+    <estop required="true" topic="/rrcf/so_arm100/estop" qos="2" />
+    <watchdog timeout_ms="500" action="halt" />
+  </safety>
+  <transport>
+    <endpoint role="operator_cmd" protocol="rrcf_mqtt" topic="/rrcf/so_arm100/cmd" broker="${MQTT_BROKER}" />
+    <endpoint role="telemetry" protocol="mqtt" topic="/rrcf/so_arm100/state" frequency_hz="10" />
+    <endpoint role="websocket" protocol="websocket" port="9090" />
+  </transport>
+  <extensions />
+</rrcf>

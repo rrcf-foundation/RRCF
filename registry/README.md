@@ -106,3 +106,59 @@ RRCF does not define a new network-discovery protocol — mDNS, a fleet platform
 ## Package specification
 
 See [`.rrcf.adptr` Adapter Package Format](../architecture/adapter-package.md) and [RRCA architecture](../architecture/rrca.md).
+
+## Entry registry
+
+The Adapter Registry above is unchanged. This section covers the *entry registry*: a catalog organised by what an entry **is** — a robot's simulation models, a physical robot's interface files, a framework, a simulator, a tool, or an AI model.
+
+### Naming
+
+Ids are lowercase and hyphen-separated (`unitree-g1`). Dots are allowed for namespaced ids (`marsgeo.botler`), matching `^[a-z0-9]+(?:[.-][a-z0-9]+)*$`. The folder name equals the id, and an id is stable: a rename means a new entry.
+
+### Folder structure
+
+```text
+registry/
+├── robots-simulation/<id>/info.json    a robot's simulation models; one entry per robot
+├── robots-hardware/<id>/info.json      a physical robot's interface files
+├── frameworks/<id>/info.json           ROS 2, LeRobot, ...
+├── simulators/<id>/info.json           mujoco, gazebo, isaac-sim, genesis, ...
+├── tools/<id>/info.json                converters, viewers, validators
+└── ai-models/<id>/info.json            OpenVLA, pi0, ...
+```
+
+An entry is always `registry/<category>/<id>/info.json`. A robot entry keeps one subfolder per simulator inside it — `<id>/mujoco/`, `<id>/gazebo/`, `<id>/isaac-sim/`, `<id>/genesis/` — holding that simulator's model files and its `.rrcf`.
+
+### info.json
+
+Required: `id`, `name`, `category`, `source_type`, `verification`. Everything else (`tags`, `vendor`, `website`, `license`, `description`, `simulators`, `files`, `notes`, `x-*` extensions) is optional, and no model, `.rrcf` or adapter file is ever mandatory. Start from `registry/schema/info.template.json`; every `info.json` must validate against `registry/schema/info.schema.json`.
+
+### source_type
+
+| value | meaning |
+| --- | --- |
+| `official-oss` | published and maintained as open source by the project or vendor itself; also add the tag `official` |
+| `community-oss` | open-source implementation created by the community |
+| `vendor` | vendor-controlled or proprietary |
+
+The classification describes the registry entry itself, not the brand. Vendor models supplied to the registry are OSS by default and tagged `official`.
+
+### File conventions
+
+Model files keep their native extension: `.urdf`, `.xml` for MJCF, `.sdf`, `.usd`/`.usda`/`.usdc` (`.xacro` only as conversion source). Each simulator block lists its `.rrcf` declaration, whose `physical_ref` format and path must point at that simulator's model file. Adapters use `.rrcf.adptr`. List only files that exist in the entry folder.
+
+### Robots: simulation and hardware
+
+A robot may have both a `robots-simulation` and a `robots-hardware` entry with the same id. They are separate entries: do not assume they share files, and do not silently cross-link them.
+
+### Verification
+
+`unverified` (no run yet, the default), `community-verified` (a contributor reported a successful run), `verified` (registry-reviewed evidence). To claim `verified`, `evidence` must hold a link or in-repo file path to a real run on that simulator or robot, or to a `rrcf-conformance` report; a lint-clean `.rrcf` alone is not enough. `verified_by` names the person or organisation, or is `null`.
+
+### PR rules
+
+One pull request per entry. Follow the template, make the schema validate, and expect reviewers to check the real files, the source claims, and the testing evidence. Third-party models need the upstream `LICENSE` and an `ATTRIBUTION` note next to the files, plus accurate `source_type`, `vendor`, `website` and `license` fields.
+
+### robots.json
+
+`registry/robots.json` is generated from the `info.json` files of `robots-simulation`. Never edit it by hand; the build script will live at `registry/scripts/build-robots-json.mjs`.
