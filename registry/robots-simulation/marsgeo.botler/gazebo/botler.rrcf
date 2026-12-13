@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rrcf version="1.0" xmlns="https://rrcf.io/schema/1.0">
+  <!-- Botler (MarsGeo). Declaration only: the model files are not published to the registry. -->
+  <meta>
+    <name>Botler</name>
+    <vendor>MarsGeo</vendor>
+    <model>botler</model>
+    <physical_ref format="sdf" path="botler.sdf" />
+  </meta>
+  <primary category="wheeled_humanoid">
+    <locomotion axes="vx vy wz" max_vx="1.0" max_vy="0.5" max_wz="1.5" />
+    <modes>drive arm_reach arm_stow</modes>
+  </primary>
+  <attachments>
+    <attach type="manipulator" id="arm_right" mount="chest" dof="3">
+      <modes>stow reach</modes>
+      <ee_control cartesian="true" />
+    </attach>
+    <attach type="gripper" id="gripper" mount="arm_right/ee" fingers="2" />
+  </attachments>
+  <hud>
+    <field id="mode" position="1" label="MODE" />
+    <field id="battery" position="2" label="BATT" />
+    <field id="estop" position="3" label="STOP" alert="true" />
+  </hud>
+  <skills>
+    <skill id="stow_arm" label="Stow Arm" standard="true" cmd="{&quot;mode&quot;:&quot;arm_stow&quot;}" />
+    <skill id="reach" label="Reach" standard="true" cmd="{&quot;mode&quot;:&quot;arm_reach&quot;}" />
+    <skill id="grip" label="Grip" standard="true" cmd="{&quot;skill&quot;:&quot;grip&quot;}" />
+    <skill id="release" label="Release" standard="true" cmd="{&quot;skill&quot;:&quot;release&quot;}" />
+  </skills>
+  <input_modalities>
+    <modality type="touch_web" enabled="true" />
+    <modality type="hid_gamepad" enabled="true" standard="xinput">
+      <axis hid="left_x" rrcf="lx" />
+      <axis hid="left_y" rrcf="ly" invert="true" />
+      <axis hid="right_x" rrcf="rx" />
+      <axis hid="right_y" rrcf="ry" invert="true" />
+      <button hid="A" action="skill:grip" />
+      <button hid="X" action="skill:release" />
+      <button hid="B" action="estop" />
+      <button hid="RB" action="mode_next" />
+    </modality>
+  </input_modalities>
+  <custom_controls max="5">
+    <control type="slider" id="shoulder_yaw" label="Shoulder Yaw" min="-1.570" max="1.570" unit="rad" />
+    <control type="slider" id="shoulder_pitch" label="Shoulder Pitch" min="-3.140" max="3.140" unit="rad" />
+    <control type="slider" id="gripper" label="Gripper" min="0" max="1" unit="norm" />
+  </custom_controls>
+  <telemetry>
+    <field id="speed" unit="m/s" />
+    <field id="shoulder_yaw_pos" unit="rad" />
+    <field id="shoulder_pitch_pos" unit="rad" />
+    <field id="elbow_pitch_pos" unit="rad" />
+    <field id="gripper_left_pos" unit="m" />
+    <field id="ee_pos" unit="m" />
+  </telemetry>
+  <safety>
+    <estop required="true" topic="/rrcf/botler/estop" qos="2" />
+    <watchdog timeout_ms="500" action="halt" />
+    <speed_limit max_vx="1.0" max_wz="1.5" />
+  </safety>
+  <transport>
+    <endpoint role="operator_cmd" protocol="rrcf_mqtt" topic="/rrcf/botler/cmd" broker="${MQTT_BROKER}" />
+    <endpoint role="telemetry" protocol="mqtt" topic="/rrcf/botler/state" frequency_hz="10" />
+    <endpoint role="websocket" protocol="websocket" port="9090" />
+  </transport>
+  <extensions />
+</rrcf>

@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rrcf version="1.0" xmlns="https://rrcf.io/schema/1.0">
+  <!--
+    SO-ARM100 (SO-100), MJCF vendored from google-deepmind/mujoco_menagerie
+    (trs_so_arm100). See ATTRIBUTION.md in this directory for provenance,
+    the calibration-convention caveat, and the torque/gripper-unit gotchas
+    summarized below.
+
+    Joint-name mapping (LeRobot convention -> this MJCF's actuator names):
+      shoulder_pan  -> Rotation
+      shoulder_lift -> Pitch
+      elbow_flex    -> Elbow
+      wrist_flex    -> Wrist_Pitch
+      wrist_roll    -> Wrist_Roll
+      gripper       -> Jaw   (hinge, rad; LeRobot gripper is linear 0-100 —
+                              see MujocoViewer.tsx leRobotGripperPctToRad)
+
+    Calibration: this model's joint limits follow the SO-101 "old calibration"
+    convention (zero = fully extended horizontally), NOT the "new calib"
+    convention some LeRobot recordings use (zero = mid-range). Do not replay
+    recorded episodes into this model without checking which convention they
+    were recorded under — the mismatch is not visually obvious.
+
+    Torque: actuator forcerange (+-3.5 N.m) matches the 12V STS3215 servo
+    rating baked into the upstream MJCF. The physical arm uses the 7.4V
+    variant (~1.91 N.m stall, ~0.49 N.m continuous), so this simulated arm is
+    stronger than the real one. Fine for this browser viewer; not
+    torque-accurate if used as a training/digital-twin reference.
+  -->
+  <meta>
+    <name>SO-ARM100</name>
+    <vendor>The Robot Studio / MuJoCo Menagerie</vendor>
+    <model>trs_so_arm100</model>
+    <physical_ref format="mjcf" path="scene.xml" />
+  </meta>
+  <primary category="manipulator">
+    <modes>teleop keyboard</modes>
+  </primary>
+  <attachments>
+    <attach type="gripper" id="jaw" mount="wrist" fingers="2" />
+  </attachments>
+  <hud>
+    <field id="mode" position="1" label="MODE" />
+    <field id="gripper_pct" position="2" label="GRIP" />
+    <field id="estop" position="3" label="STOP" alert="true" />
+  </hud>
+  <skills>
+    <skill id="home" label="Home Pose" standard="true" cmd="{&quot;keyframe&quot;:&quot;home&quot;}" description="MJCF home keyframe: Rotation=0 Pitch=-90 Elbow=90 Wrist_Pitch=90 Wrist_Roll=-90 Jaw=0 (deg)" />
+    <skill id="rest" label="Rest Pose" standard="true" cmd="{&quot;keyframe&quot;:&quot;rest&quot;}" description="MJCF rest keyframe (fully folded)" />
+    <skill id="open_gripper" label="Open Gripper" standard="true" cmd="{&quot;joint&quot;:&quot;gripper&quot;,&quot;value_pct&quot;:100}" />
+    <skill id="close_gripper" label="Close Gripper" standard="true" cmd="{&quot;joint&quot;:&quot;gripper&quot;,&quot;value_pct&quot;:0}" />
+  </skills>
+  <input_modalities>
+    <modality type="touch_web" enabled="true" />
+    <modality type="hid_keyboard" enabled="true">
+      <!-- WASD: Rotation/Pitch. QE: Elbow. RF: Wrist_Pitch. ZC: Wrist_Roll. Space: gripper toggle. -->
+      <button hid="KeyW" action="joint:shoulder_lift:+" />
+      <button hid="KeyS" action="joint:shoulder_lift:-" />
+      <button hid="KeyA" action="joint:shoulder_pan:-" />
+      <button hid="KeyD" action="joint:shoulder_pan:+" />
+      <button hid="KeyQ" action="joint:elbow_flex:-" />
+      <button hid="KeyE" action="joint:elbow_flex:+" />
+      <button hid="KeyR" action="joint:wrist_flex:+" />
+      <button hid="KeyF" action="joint:wrist_flex:-" />
+      <button hid="KeyZ" action="joint:wrist_roll:-" />
+      <button hid="KeyC" action="joint:wrist_roll:+" />
+      <button hid="Space" action="skill:toggle_gripper" />
+    </modality>
+    <modality type="hid_gamepad" enabled="true" standard="xinput">
+      <axis hid="left_x" rrcf="lx" />
+      <axis hid="left_y" rrcf="ly" invert="true" />
+      <button hid="A" action="skill:close_gripper" />
+      <button hid="X" action="skill:open_gripper" />
+      <button hid="B" action="estop" />
+    </modality>
+  </input_modalities>
+  <custom_controls max="5">
+    <control type="slider" id="shoulder_pan" label="Shoulder Pan" min="-1.92" max="1.92" unit="rad" />
+    <control type="slider" id="shoulder_lift" label="Shoulder Lift" min="-3.32" max="0.174" unit="rad" />
+    <control type="slider" id="elbow_flex" label="Elbow Flex" min="-0.174" max="3.14" unit="rad" />
+    <control type="slider" id="gripper" label="Gripper" min="0" max="100" unit="pct" />
+  </custom_controls>
+  <!--
+    v0.7 Section 9 control + telemetry binding tables.
+    control ids are LeRobot-convention operator control names; target ids are
+    this MJCF's actuator/joint names (Rotation/Pitch/Elbow/Wrist_Pitch/
+    Wrist_Roll/Jaw). Each transform maps a normalized input [-1..1] onto the
+    joint's ctrlrange via scale=(max-min)/2, offset=(max+min)/2:
+      norm -1 -> min, 0 -> midpoint, +1 -> max.
+    The gripper is declared in LeRobot's 0-100 convention: normalized input
+    [0..1] (or [-1..1] treated as its positive half by the control widget)
+    scales onto the Jaw ctrlrange [-0.174..1.75] rad. Nothing here discloses
+    link geometry, mass, or gear ratios — only the abstracted control contract.
+  -->
+  <bindings>
+    <control>
+      <binding control="shoulder_pan" target="Rotation">
+        <transform type="position" sign="1" scale="1.92"   offset="0"      deadband="0.02" min="-1.92"  max="1.92"  unit="rad" />
+      </binding>
+      <binding control="shoulder_lift" target="Pitch">
+        <transform type="position" sign="1" scale="1.747"  offset="-1.573" deadband="0.02" min="-3.32"  max="0.174" unit="rad" />
+      </binding>
+      <binding control="elbow_flex" target="Elbow">
+        <transform type="position" sign="1" scale="1.657"  offset="1.483"  deadband="0.02" min="-0.174" max="3.14"  unit="rad" />
+      </binding>
+      <binding control="wrist_flex" target="Wrist_Pitch">
+        <transform type="position" sign="1" scale="1.66"   offset="0"      deadband="0.02" min="-1.66"  max="1.66"  unit="rad" />
+      </binding>
+      <binding control="wrist_roll" target="Wrist_Roll">
+        <transform type="position" sign="1" scale="2.79"   offset="0"      deadband="0.02" min="-2.79"  max="2.79"  unit="rad" />
+      </binding>
+      <!-- Gripper: LeRobot 0-100 pct. The control widget feeds pct/100 in [0..1]
+           as the normalized input; scale=1.924 offset=-0.174 maps 0->-0.174 (closed),
+           1->1.75 (open). deadband 0 (a gripper should track its full command). -->
+      <binding control="gripper" target="Jaw">
+        <transform type="position" sign="1" scale="1.924"  offset="-0.174" deadband="0"    min="-0.174" max="1.75"  unit="rad" />
+      </binding>
+    </control>
+    <telemetry>
+      <binding stream="shoulder_pan_pos"  sensor="Rotation"    unit="rad" />
+      <binding stream="shoulder_lift_pos" sensor="Pitch"       unit="rad" />
+      <binding stream="elbow_flex_pos"    sensor="Elbow"       unit="rad" />
+      <binding stream="wrist_flex_pos"    sensor="Wrist_Pitch" unit="rad" />
+      <binding stream="wrist_roll_pos"    sensor="Wrist_Roll"  unit="rad" />
+      <binding stream="gripper_pct"       sensor="Jaw"         unit="pct" />
+    </telemetry>
+  </bindings>
+  <telemetry>
+    <field id="shoulder_pan_pos" unit="rad" />
+    <field id="shoulder_lift_pos" unit="rad" />
+    <field id="elbow_flex_pos" unit="rad" />
+    <field id="wrist_flex_pos" unit="rad" />
+    <field id="wrist_roll_pos" unit="rad" />
+    <field id="gripper_pct" unit="pct" />
+    <field id="joint_speed" unit="rad/s" />
+  </telemetry>
+  <safety>
+    <estop required="true" topic="/rrcf/so_arm100/estop" qos="2" />
+    <watchdog timeout_ms="500" action="halt" />
+  </safety>
+  <transport>
+    <endpoint role="operator_cmd" protocol="rrcf_mqtt" topic="/rrcf/so_arm100/cmd" broker="${MQTT_BROKER}" />
+    <endpoint role="telemetry" protocol="mqtt" topic="/rrcf/so_arm100/state" frequency_hz="10" />
+    <endpoint role="websocket" protocol="websocket" port="9090" />
+  </transport>
+  <extensions />
+</rrcf>

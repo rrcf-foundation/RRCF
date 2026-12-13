@@ -1,0 +1,26 @@
+{
+  "id": "example-robot",
+  "name": "Example Robot",
+  "category": "robot-simulation",
+  "source_type": "community-oss",
+  "tags": [],
+  "vendor": "Example Robotics",
+  "website": "https://example.com/example-robot",
+  "license": "Apache-2.0",
+  "description": "Template only: copy to registry/robots-simulation/example-robot/info.json, then fill in real paths and evidence.",
+  "simulators": {
+    "mujoco": {
+      "model": [],
+      "rrcf": [],
+      "format": "mjcf",
+      "status": "unverified",
+      "notes": "Add model paths and the main entry file once the MJCF assets are committed."
+    }
+  },
+  "verification": {
+    "status": "unverified",
+    "verified_by": null,
+    "evidence": null
+  },
+  "notes": "Template for a robots-simulation entry; see registry/README.md#entry-registry."
+}
